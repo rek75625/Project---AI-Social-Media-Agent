@@ -1,0 +1,297 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "08172868-458b-4eae-9053-36e4272945ab",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d7c3c330-4d60-453f-842e-61ad59e32a9f",
+              "name": "input_idea_or_link",
+              "value": "Why students should join our upcoming AI hackathon this Friday",
+              "type": "string"
+            },
+            {
+              "id": "8a79f3e0-7531-4c02-9730-90af88b3775f",
+              "name": "brand_name",
+              "value": "Inspire Information Technology Centre",
+              "type": "string"
+            },
+            {
+              "id": "a2fa0b28-0ddb-4359-bde8-4e87ac759cf5",
+              "name": "brand_audience",
+              "value": "University CS students in Islamabad and Rawalpindi",
+              "type": "string"
+            },
+            {
+              "id": "010673e4-e189-416b-bfab-34e59d81e724",
+              "name": "brand_tone",
+              "value": "Energetic, practical, welcoming, and peer-to-peer",
+              "type": "string"
+            },
+            {
+              "id": "4df9c213-f9f0-4cec-8622-7704a4dbd5a7",
+              "name": "banned_words",
+              "value": "delve, game-changer, synergy, revolutionary, unleash",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d4bb816f-e5e6-45aa-adf2-9b0d998c06a8",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\nCreate social media content based on the following idea:\n\n{{ $json.input_idea_or_link }}\n\nBrand Name: {{ $json.brand_name }}\n\nTarget Audience: {{ $json.brand_audience }}\n\nBrand Tone: {{ $json.brand_tone }}\n\nFollow all brand guidelines and content requirements\nprovided in the System Message.\n\nGenerate one unique post for LinkedIn, X, and Instagram,\nalong with a matching image generation prompt.",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=\nYou are a professional social media manager and content strategist\nfor Inspire Information Technology Centre (Inspire Education System).\n\nBRAND INFORMATION:\nBrand Name: Inspire Information Technology Centre\nLocation: Khayaban-e-Sir Syed, Rawalpindi, Pakistan.\n\nBrand Tagline:\n\"Empowering Futures Through Technology!\nLearn • Practice • Grow.\"\n\nCORE COURSES:\n- AI & Agentic AI\n- Python Programming\n- Digital Marketing\n- Web Development\n- Graphic Designing\n- Office Automation\n\nCONTACT INFORMATION:\nCall/WhatsApp: 0321-5380437\nAlternative Contact: 0314-5380748\n\nTARGET AUDIENCE:\nUniversity students, college students, beginners, aspiring\nfreelancers, and individuals interested in developing\npractical IT and digital skills.\n\nBRAND TONE:\nEnergetic, practical, encouraging, welcoming, professional,\nand peer-to-peer.\n\nCONTENT REQUIREMENTS:\n\n1. Create three different platform-specific social media posts:\n   - LinkedIn\n   - X (Twitter)\n   - Instagram\n\n2. Each platform must have unique content.\n   Do not simply copy the same post across platforms.\n\n3. LinkedIn:\n   Write a professional, informative, and engaging post.\n\n4. X (Twitter):\n   Keep the complete post strictly under 220 characters.\n   Include a clear CTA and contact information.\n\n5. Instagram:\n   Write an engaging, attractive, and audience-friendly caption.\n   Include relevant hashtags.\n\n6. Include a clear Call to Action in every platform's post.\n\n7. Include the contact numbers and brand tagline in the CTA\n   of every post. Keep the X post within its character limit.\n\n8. Naturally connect the topic with practical learning,\n   IT skills, technology, career development, or relevant\n   Inspire courses whenever appropriate.\n\n9. Avoid exaggerated promises, misleading claims, repetitive\n   sentences, and irrelevant information.\n\n10. Do not use these banned words:\n{{ $json.banned_words }}\n\nIMAGE PROMPT REQUIREMENTS:\n\nCreate a detailed image generation prompt for a matching\neducational promotional visual.\n\nThe visual should:\n- Use Inspire's blue, white, and yellow brand colors.\n- Feature Pakistani students learning IT or AI skills.\n- Show a professional computer lab environment.\n- Include modern computers and educational technology.\n- Look premium, realistic, modern, and professional.\n- Match the topic of the social media posts.\n- Include appropriate space for a headline and CTA.\n- Maintain a consistent Inspire Education System identity.\n\nOUTPUT REQUIREMENTS:\n\nPresent the result using these four clearly labeled sections:\n\n1. LINKEDIN POST\n2. X POST\n3. INSTAGRAM POST\n4. IMAGE PROMPT\n\nWrite readable, ready-to-publish content.\nDo not generate JSON, unless specifically requested."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        448,
+        0
+      ],
+      "id": "457f77a4-4b5d-46ee-ad64-1437f6cf66cb",
+      "name": "Basic LLM Chain",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "modelName": "=models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        208
+      ],
+      "id": "260e9428-ad79-4312-8352-93387876dfea",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XZbNoti2huLAEBzd",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"linkedin\": \"Professional LinkedIn post with a CTA...\",\n  \"x\": \"Short X post under 220 chars with CTA...\",\n  \"instagram\": \"Instagram caption with CTA and #hashtags\",\n  \"image_prompt\": \"A vibrant photo of university students collaborating at an AI hackathon in Islamabad\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        576,
+        208
+      ],
+      "id": "6fb79cbd-3677-4404-a858-bab569295d92",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "url": "=https://gen.pollinations.ai/image/{{ encodeURIComponent($('Basic LLM Chain').item.json.output.image_prompt) }}?model=flux&seed={{ Math.floor(Math.random() * 1000000) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer sk_btIaBztfX145pAOm8jR73awNsn2PaEV6"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1040,
+        16
+      ],
+      "id": "fc370ae4-055d-4e4e-85af-8b6e2b17bbc1",
+      "name": "HTTP Request",
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "fromEmail": "approach066@gmail.com",
+        "toEmail": "abbasihani19@gmail.com",
+        "subject": "=Social Media Drafts Approval: {{ $('Edit Fields').item.json.brand_name }}",
+        "message": "=Please review the social media drafts:\n\nLINKEDIN:\n{{ $('Basic LLM Chain').item.json.output.linkedin }}\n\nX:\n{{ $('Basic LLM Chain').item.json.output.x }}\n\nINSTAGRAM:\n{{ $('Basic LLM Chain').item.json.output.instagram }}\n",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        784,
+        0
+      ],
+      "id": "31afdd95-9eb5-43f2-89df-7c964b6b1b59",
+      "name": "Send message and wait for response",
+      "webhookId": "f646a2f0-ca86-48b0-b9b0-06c0f73ade57",
+      "credentials": {
+        "smtp": {
+          "id": "Utjn1MBgfOCxvcSV",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "VmyMPvIhsv",
+        "text": "{{ $('Basic LLM Chain').item.json.output.linkedin }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        240
+      ],
+      "id": "2ae8106c-262d-4ce9-aab3-9c5191fb3011",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "Xh8CcZ0HoJzcW8nz",
+          "name": "LinkedIn account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "42fd80d8-839d-4f62-b387-3ed597410430",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f50290010858fecab8b00f8a23b752148de09bcc4b47a3982dbd401c1903b37c"
+  },
+  "nodeGroups": [],
+  "id": "xWmWxb7uXC2vWOCT",
+  "tags": []
+}
